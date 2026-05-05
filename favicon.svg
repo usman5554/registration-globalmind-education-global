@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <g transform="translate(50,50)">
+    <!-- 8 kite petals radiating from centre, 45° apart, brand colours -->
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#f7941d"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#1d73be"  transform="rotate(45)"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#009444"  transform="rotate(90)"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#56c042"  transform="rotate(135)"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#e91d8c"  transform="rotate(180)"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#ffc72c"  transform="rotate(225)"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#e63329"  transform="rotate(270)"/>
+    <path d="M0,0 L-13,-22 L0,-44 L13,-22Z" fill="#8b5ea7"  transform="rotate(315)"/>
+    <!-- white centre hub -->
+    <circle r="5" fill="white"/>
+  </g>
+</svg>

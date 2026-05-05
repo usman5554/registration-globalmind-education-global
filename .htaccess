@@ -1,0 +1,77 @@
+# ─── Rewrite (React SPA routing) ─────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Let the PHP API handle its own requests
+  RewriteRule ^api/ - [L]
+
+  # Serve existing files/directories directly
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+
+  # Everything else → React app
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# ─── Security headers ─────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "DENY"
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-XSS-Protection "1; mode=block"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</IfModule>
+
+# ─── Block directory listing ──────────────────────────────────────────────────
+Options -Indexes
+
+# ─── Hide sensitive files from web access ────────────────────────────────────
+<FilesMatch "(^\.env|\.git|composer\.(json|lock)|package(-lock)?\.json|start-server\.bat|\.htpasswd|\.DS_Store)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# ─── Disable PHP execution in static asset directories ───────────────────────
+<IfModule mod_php.c>
+  <Directory "assets">
+    php_flag engine off
+  </Directory>
+</IfModule>
+
+# ─── Limit file upload size (10 MB) ──────────────────────────────────────────
+<IfModule mod_php.c>
+  php_value upload_max_filesize 10M
+  php_value post_max_size 12M
+  php_value max_execution_time 30
+  php_value memory_limit 64M
+  php_flag display_errors Off
+  php_flag log_errors On
+</IfModule>
+
+# ─── Prevent access to PHP source (extra guard) ──────────────────────────────
+<FilesMatch "\.php$">
+  <IfModule mod_rewrite.c>
+    RewriteCond %{REQUEST_URI} !^/api/
+    RewriteRule ^ - [F]
+  </IfModule>
+</FilesMatch>
+
+# ─── Cache static assets ──────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css             "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/svg+xml        "access plus 1 year"
+  ExpiresByType image/png            "access plus 1 year"
+  ExpiresByType image/jpeg           "access plus 1 year"
+  ExpiresByType image/x-icon         "access plus 1 year"
+  ExpiresByType text/html            "access plus 0 seconds"
+</IfModule>
